@@ -1,5 +1,22 @@
 import { test, expect } from '@playwright/test';
 const pages = ['', 'product/', 'highlights/', 'specifications/', 'about/', 'contact/'];
+test('CAD renders load on the home and product pages in both languages', async ({ page }) => {
+ for (const lang of ['zh-cn', 'en']) {
+  await page.goto('/' + lang + '/');
+  const hero = page.locator('.hero-desktop');
+  await expect(hero).toBeVisible();
+  await expect.poll(() => hero.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(page.locator('.hero-mobile')).toBeVisible();
+  await page.goto('/' + lang + '/product/');
+  for (let i = 0; i < 3; i++) {
+   const image = page.locator('[data-slide]:not([hidden]) img');
+   await expect.poll(() => image.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
+   await page.locator('[data-next]').first().click();
+  }
+  await page.setViewportSize({ width: 1440, height: 900 });
+ }
+});
 test('default language, navigation and matching language paths', async ({ page }) => {
  await page.goto('/');
  await expect(page).toHaveURL(/\/zh-cn\/$/);
