@@ -9,7 +9,7 @@ foreach ($term in @('Astro', 'TypeScript', '/zh-cn/', '/en/', 'CAD')) {
 Write-Output '技术方案检查通过'
 
 $agents = Get-Content -Raw -Encoding UTF8 (Join-Path $PSScriptRoot '../AGENTS.md')
-if (-not $agents.Contains('C:\Users\20583\Documents\ChatGPT\conrad')) { throw '缺少新文件目录约束' }
+if (-not $agents.Contains('git commit')) { throw '缺少提交要求' }
 
 $design = Get-Content -Raw -Encoding UTF8 (Join-Path $PSScriptRoot '../产品设计文档.md')
 foreach ($section in @('当前完成度与缺口', '下一步计划', '阶段验收')) {
@@ -27,7 +27,11 @@ foreach ($section in @('产品外观 3D 渲染展示计划', '视觉制作', '�
 }
 Write-Output '3D 展示计划检查通过'
 
-foreach ($term in @('V1.2', 'SolidWorks 外观导出图', '5 项浏览器测试通过')) {
-    if (-not $design.Contains($term)) { throw "产品进度缺少内容：$term" }
+$design = Get-Content -Raw -Encoding UTF8 (Join-Path $PSScriptRoot '../产品设计文档.md')
+foreach ($section in @('品牌与内容规划', '命名与定位', '页面内容建议', '内容边界', '首页 3D 视觉建议')) {
+    if (-not $design.Contains($section)) { throw "内容规划缺少章节：$section" }
 }
-Write-Output '产品进度检查通过'
+foreach ($term in @('AeroTerra', 'Skyrover', 'WebP', '2400 × 1350', '1600 × 900')) {
+    if (-not $design.Contains($term)) { throw "内容规划缺少关键内容：$term" }
+}
+Write-Output '品牌与视觉规划检查通过'

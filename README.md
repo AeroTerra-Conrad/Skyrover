@@ -1,4 +1,4 @@
-# 陆空双语展示官网
+# AeroTerra · Skyrover 双语展示官网
 
 ## 本地运行
 
@@ -10,14 +10,13 @@ npx playwright install chromium
 npm run dev
 ```
 
-访问终端显示的地址。生产验证使用 `npm run validate`，会运行 Astro 类型检查、静态构建和 Chromium 浏览器测试。静态文件生成在 `dist/`，可部署至支持目录索引的静态托管服务。
+访问终端显示的地址。运行 `npm run validate` 可执行类型检查、静态构建和浏览器测试。静态产物位于 `dist/`。
 
 ## 内容维护
 
-- `src/content/site.ts` 集中维护双语文案与页面名称。
-- `src/assets/` 中的 SVG 为明确标注的抽象示意占位图。替换前请确认素材可公开，并同步更新图片说明。
-- `src/content/media.ts` 可填入已确认的公开视频地址和咨询邮箱。空值显示待确认提示。
-- 公开参数和公司介绍确认后，可在 `src/layouts/Site.astro` 中替换对应占位内容。
-- 原始 CAD 文件不应放入发布目录。
+- `src/content/site.ts` 维护中英文文案、导航和页面路径。
+- `src/assets/skyrover-flight-preview.png` 与 `skyrover-ground-preview.png` 为当前 CAD 设计预览。正式渲染图完成并确认可公开后，可替换图片并同步更新说明。
+- `src/content/media.ts` 用于填写已确认的公开视频地址和咨询邮箱。空值显示待确认提示。
+- `src/styles/site.css` 维护浅灰白与淡紫色视觉样式。
 
-根路径首次访问进入中文首页。语言切换保留当前页面，选择存储在浏览器本地。
+根路径默认进入中文首页，并记住语言选择。网站包含产品、亮点、应用场景、参数、关于和联系页面。

@@ -1,10 +1,8 @@
 ---
 import { Image } from 'astro:assets';
 import { copy, pages, path, type Lang, type Page } from '../content/site';
-import hero from '../assets/land-air-hero.webp';
-import main from '../assets/land-air-overview.webp';
-import detail from '../assets/land-air-detail.webp';
-import rotors from '../assets/land-air-rotors.webp';
+import flight from '../assets/skyrover-flight-preview.png';
+import ground from '../assets/skyrover-ground-preview.png';
 import '../styles/site.css';
 import Video from '../components/Video.astro';
 import { publicMedia } from '../content/media';
@@ -12,8 +10,8 @@ interface Props { lang: Lang; page: Page }
 const { lang, page } = Astro.props;
 const t = copy[lang];
 const other = lang === 'en' ? 'zh-cn' : 'en';
-const images = [main, detail, rotors];
-const title = page === 'home' ? t.title : t.nav[pages.indexOf(page)];
+const images = [flight, ground];
+const title = page === 'home' ? t.title : page === 'product' ? t.productName : t.nav[page];
 ---
 <!doctype html>
 <html lang={lang}>
@@ -29,9 +27,9 @@ const title = page === 'home' ? t.title : t.nav[pages.indexOf(page)];
 <body>
  <header class="header">
   <div class="header-inner">
-   <a class="brand" href={path(lang,'home')}><span class="mark" aria-hidden="true">L</span><span>{t.brand}</span></a>
+   <a class="brand" href={path(lang,'home')}><span class="mark" aria-hidden="true">{t.mark}</span><span>{t.brand}</span></a>
    <nav aria-label={t.menu}>
-    {pages.map((p,i) => <a href={path(lang,p)} aria-current={p === page ? 'page' : undefined}>{t.nav[i]}</a>)}
+    {pages.map(p => <a href={path(lang,p)} aria-current={p === page ? 'page' : undefined}>{t.nav[p]}</a>)}
    </nav>
    <a class="language" aria-label={t.language} href={path(other,page)} lang={other}>{lang === 'en' ? '中文' : 'EN'}</a>
   </div>
@@ -39,53 +37,74 @@ const title = page === 'home' ? t.title : t.nav[pages.indexOf(page)];
  <main>
  {page === 'home' && <>
   <section class="hero">
-   <div class="hero-art"><Image class="hero-desktop" src={hero} alt={t.views[0]} widths={[640,1024,1600,2400]} sizes="100vw" /><Image class="hero-mobile" src={main} alt={t.views[0]} widths={[640,1024]} sizes="100vw" /></div>
-   <div class="hero-shade"></div>
-   <div class="hero-content wrap">
+   <div class="hero-copy">
     <p class="eyebrow"><span></span>{t.eyebrow}</p>
-    <h1>{t.title}</h1><p class="lead">{t.intro}</p>
-    <a class="button" href={path(lang,'product')}>{t.explore} <span aria-hidden="true">↗</span></a>
+    <h1>{t.title}</h1>
+    <p class="lead">{t.intro}</p>
+    <div class="actions">
+     <a class="button" href={path(lang,'product')}>{t.explore} <span aria-hidden="true">↗</span></a>
+     <a class="secondary" href={path(lang,'contact')}>{t.collaborate} <span aria-hidden="true">→</span></a>
+    </div>
    </div>
-   <p class="art-label">{t.renderLabel}</p>
+   <figure class="hero-visual">
+    <Image src={flight} alt={t.views[0]} widths={[480,845]} sizes="(max-width: 800px) 100vw, 55vw" loading="eager" />
+    <figcaption>{t.preview} / 01</figcaption>
+   </figure>
   </section>
-  <section class="section wrap reveal"><p class="eyebrow">01 / PRODUCT</p><h2>{t.overview}</h2><p class="muted">{t.overviewText}</p><a class="text-link" href={path(lang,'product')}>{t.explore} ↗</a></section>
-  <section class="section band reveal"><div class="wrap"><p class="eyebrow">02 / HIGHLIGHTS</p><h2>{t.nav[2]}</h2>
+  <section class="section wrap reveal">
+   <p class="eyebrow">01 / SKYROVER</p><h2>{t.forms}</h2>
+   <p class="muted">{t.overviewText}</p>
+   <div class="forms">
+    {images.map((img,i) => <figure class="form-card">
+     <Image src={img} alt={t.views[i]} widths={[480,845]} sizes="(max-width: 700px) 100vw, 50vw" />
+     <figcaption><span class="number">0{i+1} / {t.preview}</span><h3>{t.formTitles[i]}</h3><p>{t.formText[i]}</p></figcaption>
+    </figure>)}
+   </div>
+   <a class="text-link" href={path(lang,'product')}>{t.explore} ↗</a>
+  </section>
+  <section class="section band reveal"><div class="wrap">
+   <p class="eyebrow">02 / HIGHLIGHTS</p><h2>{t.nav.highlights}</h2><p class="muted">{t.highlightsText}</p>
    <div class="cards">{t.cards.map((c,i) => <a class="card" href={path(lang,'highlights')}><span class="number">0{i+1}</span><h3>{c}</h3><p>{t.cardText[i]}</p></a>)}</div>
   </div></section>
-  <section class="section wrap reveal"><p class="eyebrow">03 / MEDIA</p><h2>{t.media}</h2>
-   <div class="media-grid"><div class="media-preview"><Image src={main} alt={t.views[0]} width={800} /><p>{t.renderLabel}</p></div>
-   <Video lang={lang} /></div>
-   <a class="text-link" href={path(lang,'product')}>{t.gallery} ↗</a>
+  <section class="section wrap reveal">
+   <p class="eyebrow">03 / APPLICATIONS</p><h2>{t.nav.applications}</h2><p class="muted">{t.whyText}</p>
+   <div class="cards">{t.scenarios.map((c,i) => <a class="card" href={path(lang,'applications')}><span class="number">0{i+1}</span><h3>{c}</h3><p>{t.scenarioText[i]}</p></a>)}</div>
   </section>
-  <section class="section band reveal"><div class="wrap"><p class="eyebrow">04 / ABOUT</p><h2>{t.nav[4]}</h2><p class="muted">{t.aboutText}</p><a class="text-link" href={path(lang,'about')}>{t.nav[4]} ↗</a></div></section>
-  <section class="section wrap reveal"><p class="eyebrow">05 / CONTACT</p><h2>{t.nav[5]}</h2><p class="muted">{t.contactText}</p><a class="text-link" href={path(lang,'contact')}>{t.nav[5]} ↗</a></section>
+  <section class="section band reveal"><div class="wrap">
+   <p class="eyebrow">04 / ABOUT</p><h2>{t.nav.about}</h2><p class="muted">{t.aboutText}</p>
+   <a class="text-link" href={path(lang,'about')}>{t.nav.about} ↗</a>
+  </div></section>
+  <section class="section wrap reveal">
+   <p class="eyebrow">05 / CONTACT</p><h2>{t.collaborate}</h2><p class="muted">{t.contactText}</p>
+   <a class="button" href={path(lang,'contact')}>{t.nav.contact} →</a>
+  </section>
  </>}
  {page !== 'home' && <div class="inner wrap">
-  <p class="eyebrow">LUKONG / {page.toUpperCase()}</p><h1>{title}</h1>
+  <p class="eyebrow">{t.brand} / {page.toUpperCase()}</p><h1>{title}</h1>
   {page === 'product' && <>
    <p class="lead">{t.overviewText}</p>
    <section class="section"><h2>{t.gallery}</h2>
     <div class="gallery" data-gallery>
      <button class="gallery-image" type="button" data-open aria-label={t.gallery}>
-      {images.map((img,i) => <span data-slide={i} hidden={i !== 0}><Image src={img} alt={t.views[i]} widths={[640,1024]} sizes="(max-width: 700px) 100vw, 900px" /></span>)}
+      {images.map((img,i) => <span data-slide={i} hidden={i !== 0}><Image src={img} alt={t.views[i]} widths={[480,845]} sizes="(max-width: 700px) 100vw, 900px" /></span>)}
      </button>
-     <div class="gallery-controls"><button data-prev aria-label={t.prev}>←</button><span data-count aria-live="polite">1 / 3</span><button data-next aria-label={t.next}>→</button></div>
-     <p class="muted">{t.renderLabel}</p>
-     <dialog><button data-close aria-label={t.close}>×</button><img data-full alt="" /><div class="gallery-controls"><button data-prev aria-label={t.prev}>←</button><span data-count aria-live="polite">1 / 3</span><button data-next aria-label={t.next}>→</button></div></dialog>
+     <div class="gallery-controls"><button data-prev aria-label={t.prev}>←</button><span data-count aria-live="polite">1 / 2</span><button data-next aria-label={t.next}>→</button></div>
+     <p class="muted">{t.preview}</p>
+     <dialog><button data-close aria-label={t.close}>×</button><img data-full alt="" /><div class="gallery-controls"><button data-prev aria-label={t.prev}>←</button><span data-count aria-live="polite">1 / 2</span><button data-next aria-label={t.next}>→</button></div></dialog>
     </div>
    </section>
+   <section class="section"><h2>{t.workflow}</h2><ol class="steps">{t.steps.map(step => <li>{step}</li>)}</ol></section>
    <section class="section"><h2>{t.media}</h2><Video lang={lang} /></section>
   </>}
   {page === 'highlights' && <><p class="lead">{t.highlightsText}</p><div class="cards">{t.cards.map((c,i) => <article class="card"><span class="number">0{i+1}</span><h2>{c}</h2><p>{t.cardText[i]}</p></article>)}</div></>}
+  {page === 'applications' && <><p class="lead">{t.applicationsText}</p><div class="cards">{t.scenarios.map((c,i) => <article class="card"><span class="number">0{i+1}</span><h2>{c}</h2><p>{t.scenarioText[i]}</p></article>)}</div><section class="section"><h2>{t.why}</h2><p class="lead">{t.whyText}</p></section></>}
   {page === 'specifications' && <><p class="lead">{t.specsText}</p><dl class="specs"><div><dt>{t.specLabels[0]}</dt><dd>{t.productName}</dd></div><div><dt>{t.specLabels[1]}</dt><dd>{t.pending}</dd></div></dl></>}
-  {page === 'about' && <p class="lead">{t.aboutText}</p>}
-  {page === 'contact' && <><p class="lead">{publicMedia.email ? t.contactReady : t.contactText}</p>{publicMedia.email ? <a class="button" href={`mailto:${publicMedia.email}`}>{publicMedia.email}</a> : <p class="pending">{t.email}</p>}</>}
+  {page === 'about' && <><p class="lead">{t.aboutText}</p><section class="section"><h2>{t.progress}</h2><p class="lead">{t.progressText}</p></section></>}
+  {page === 'contact' && <><p class="lead">{t.contactText}</p>{publicMedia.email ? <><p>{t.contactReady}</p><a class="button" href={`mailto:${publicMedia.email}`}>{publicMedia.email}</a></> : <p class="pending">{t.contactPending}</p>}</>}
   <a class="text-link" href={path(lang,'home')}>← {t.back}</a>
  </div>}
  </main>
- <footer><div class="wrap"><span>{t.footer}</span><a href={path(lang,'contact')}>{t.nav[5]}</a></div></footer>
- <script>
-  import '../scripts/site';
- </script>
+ <footer><div class="wrap"><span>{t.footer}</span><a href={path(lang,'contact')}>{t.nav.contact}</a></div></footer>
+ <script>import '../scripts/site';</script>
 </body>
 </html>
