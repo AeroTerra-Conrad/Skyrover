@@ -1,0 +1,9 @@
+$ErrorActionPreference = 'Stop'
+$document = Get-Content -Raw -Encoding utf8 (Join-Path $PSScriptRoot '../技术方案.md')
+foreach ($section in @('目标与范围', '技术选型', '页面与交互', '内容与素材', '实施顺序', '验收与测试')) {
+    if (-not $document.Contains($section)) { throw "缺少章节：$section" }
+}
+foreach ($term in @('Astro', 'TypeScript', '/zh-cn/', '/en/', 'CAD')) {
+    if (-not $document.Contains($term)) { throw "缺少关键内容：$term" }
+}
+Write-Output '技术方案检查通过'
