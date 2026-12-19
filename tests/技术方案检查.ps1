@@ -35,3 +35,9 @@ foreach ($term in @('V1.3', 'AeroTerra', 'Skyrover', 'CAD 设计预览', 'WebP',
     if (-not $design.Contains($term)) { throw "产品设计缺少关键内容：$term" }
 }
 Write-Output '当前产品设计检查通过'
+
+$copyDraft = Get-Content -Raw -Encoding UTF8 (Join-Path $PSScriptRoot '../品牌规范与双语文案草案.md')
+foreach ($term in @('内部审阅', '品牌规范建议', '视觉规范', 'AeroTerra', 'Skyrover', '网站文案建议', '首页 Home', '产品 Product', '亮点 Highlights', '应用场景 Applications', '参数 Specifications', '关于我们 About', '联系我们 Contact', '发布前确认')) {
+    if (-not $copyDraft.Contains($term)) { throw "品牌文案草案缺少内容：$term" }
+}
+Write-Output '品牌规范与双语文案草案检查通过'
