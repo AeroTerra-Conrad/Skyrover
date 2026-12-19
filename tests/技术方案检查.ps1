@@ -7,3 +7,6 @@ foreach ($term in @('Astro', 'TypeScript', '/zh-cn/', '/en/', 'CAD')) {
     if (-not $document.Contains($term)) { throw "缺少关键内容：$term" }
 }
 Write-Output '技术方案检查通过'
+
+$agents = Get-Content -Raw -Encoding UTF8 (Join-Path $PSScriptRoot '../AGENTS.md')
+if (-not $agents.Contains('C:\Users\20583\Documents\ChatGPT\conrad')) { throw '缺少新文件目录约束' }
