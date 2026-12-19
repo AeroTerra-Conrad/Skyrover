@@ -26,3 +26,8 @@ foreach ($section in @('产品外观 3D 渲染展示计划', '视觉制作', '�
     if (-not $document.Contains($section)) { throw "技术方案缺少章节：$section" }
 }
 Write-Output '3D 展示计划检查通过'
+
+foreach ($term in @('V1.2', 'SolidWorks 外观导出图', '5 项浏览器测试通过')) {
+    if (-not $design.Contains($term)) { throw "产品进度缺少内容：$term" }
+}
+Write-Output '产品进度检查通过'
