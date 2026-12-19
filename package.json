@@ -1,0 +1,28 @@
+{
+  "name": "conrad",
+  "version": "1.0.0",
+  "description": "",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "playwright test",
+    "dev": "astro dev",
+    "build": "astro build",
+    "check": "astro check",
+    "validate": "npm run check && npm run build && npm test",
+    "preview": "astro preview"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@astrojs/check": "^0.9.12",
+    "astro": "^7.5.2",
+    "typescript": "^6.0.3"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1"
+  }
+}

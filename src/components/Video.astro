@@ -1,0 +1,8 @@
+---
+import { publicMedia } from '../content/media';
+import { copy, type Lang } from '../content/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = copy[lang];
+---
+{publicMedia.video ? <video controls preload="metadata" class="showcase-video" aria-label={t.media}><source src={publicMedia.video} />{t.video}</video> : <div class="video-placeholder"><span aria-hidden="true">▷</span><p>{t.video}</p></div>}

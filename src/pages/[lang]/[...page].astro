@@ -1,0 +1,10 @@
+---
+import Site from '../../layouts/Site.astro';
+import { pages, type Lang, type Page } from '../../content/site';
+export function getStaticPaths() {
+ return (['zh-cn','en'] as const).flatMap(lang => pages.map(page => ({params:{lang,page:page === 'home' ? undefined : page}})));
+}
+const lang = Astro.params.lang as Lang;
+const page = (Astro.params.page || 'home') as Page;
+---
+<Site lang={lang} page={page} />
