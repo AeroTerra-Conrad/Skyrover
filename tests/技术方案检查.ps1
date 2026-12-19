@@ -16,3 +16,8 @@ foreach ($section in @('当前完成度与缺口', '下一步计划', '阶段验
     if (-not $design.Contains($section)) { throw "产品设计缺少章节：$section" }
 }
 Write-Output '产品设计补充检查通过'
+
+foreach ($section in @('已批准展示图片的网站接入方案', '图片交付要求', '网站接入')) {
+    if (-not $document.Contains($section)) { throw "技术方案缺少章节：$section" }
+}
+Write-Output '图片接入方案检查通过'
