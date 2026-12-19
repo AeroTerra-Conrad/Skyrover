@@ -21,3 +21,8 @@ foreach ($section in @('已批准展示图片的网站接入方案', '图片交�
     if (-not $document.Contains($section)) { throw "技术方案缺少章节：$section" }
 }
 Write-Output '图片接入方案检查通过'
+
+foreach ($section in @('产品外观 3D 渲染展示计划', '视觉制作', '输出规格', '接入与验收')) {
+    if (-not $document.Contains($section)) { throw "技术方案缺少章节：$section" }
+}
+Write-Output '3D 展示计划检查通过'
