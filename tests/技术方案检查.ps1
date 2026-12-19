@@ -10,3 +10,9 @@ Write-Output '技术方案检查通过'
 
 $agents = Get-Content -Raw -Encoding UTF8 (Join-Path $PSScriptRoot '../AGENTS.md')
 if (-not $agents.Contains('C:\Users\20583\Documents\ChatGPT\conrad')) { throw '缺少新文件目录约束' }
+
+$design = Get-Content -Raw -Encoding UTF8 (Join-Path $PSScriptRoot '../产品设计文档.md')
+foreach ($section in @('当前完成度与缺口', '下一步计划', '阶段验收')) {
+    if (-not $design.Contains($section)) { throw "产品设计缺少章节：$section" }
+}
+Write-Output '产品设计补充检查通过'
