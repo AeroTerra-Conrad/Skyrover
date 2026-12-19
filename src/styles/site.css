@@ -104,3 +104,12 @@ footer .wrap { display: flex; justify-content: space-between; gap: 1rem; }
  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
  .observe { opacity: 1; transform: none; }
 }
+
+.hero-tagline { font-size: clamp(1.5rem, 2.5vw, 2.6rem); font-weight: 650; line-height: 1.25; margin: -.5rem 0 1rem; color: var(--accent); }
+.prose { max-width: 760px; color: var(--muted); font-size: clamp(1rem, 1.3vw, 1.15rem); line-height: 1.85; }
+.prose p + p { margin-top: 1rem; }
+.subheading { font-size: clamp(1.5rem, 2.5vw, 2.4rem); margin-top: 1.5rem; }
+.detail-list { display: grid; gap: 1rem; margin-block: 2rem; max-width: 850px; }
+.detail-list .card p { max-width: 720px; line-height: 1.8; }
+.inner > .prose { margin-bottom: 1.5rem; }
+.inner > .pending, .inner > .button { margin: 1rem 0; }

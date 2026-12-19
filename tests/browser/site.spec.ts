@@ -70,3 +70,18 @@ test('Skyrover preview images load on desktop and mobile', async ({ page }) => {
   }
  }
 });
+test('detailed narratives are present in both languages', async ({ page }) => {
+ const checks = [
+  { lang: 'zh-cn', home: '连接厂区与实验室', problem: '一件样品，为什么需要更直接的送达流程？', pilot: '从一条常用送样路线开始', product: '从生产楼到实验室，保持样品交接连续' },
+  { lang: 'en', home: 'Connecting factories and labs', problem: 'Why does a small sample need a more direct route?', pilot: 'Start with one recurring sample route', product: 'From production building to laboratory, with continuity at the handoff' }
+ ];
+ for (const check of checks) {
+  await page.goto('/' + check.lang + '/');
+  await expect(page.locator('.hero-tagline')).toHaveText(check.home);
+  await expect(page.getByRole('heading', { name: check.problem })).toBeAttached();
+  await page.goto('/' + check.lang + '/product/');
+  await expect(page.getByRole('heading', { name: check.product })).toBeVisible();
+  await page.goto('/' + check.lang + '/contact/');
+  await expect(page.getByRole('heading', { name: check.pilot })).toBeVisible();
+ }
+});

@@ -31,7 +31,7 @@ $design = Get-Content -Raw -Encoding UTF8 (Join-Path $PSScriptRoot '../产品设
 foreach ($section in @('产品定位', '设计方向', '网站结构', '首页布局', '素材规划', '内容边界', '当前完成度与缺口', '下一步计划', '阶段验收')) {
     if (-not $design.Contains($section)) { throw "产品设计缺少章节：$section" }
 }
-foreach ($term in @('V1.3', 'AeroTerra', 'Skyrover', 'CAD 设计预览', 'WebP', '应用场景', '浅灰白')) {
+foreach ($term in @('V1.4', 'AeroTerra', 'Skyrover', 'CAD 设计预览', 'WebP', '应用场景', '浅灰白')) {
     if (-not $design.Contains($term)) { throw "产品设计缺少关键内容：$term" }
 }
 Write-Output '当前产品设计检查通过'
@@ -46,3 +46,8 @@ foreach ($term in @('详细版网站文案', '首页主视觉与品牌叙事', '
     if (-not $copyDraft.Contains($term)) { throw "详细文案缺少内容：$term" }
 }
 Write-Output '详细文案与素材依据检查通过'
+
+foreach ($term in @('V1.4', '详细文案接入记录', 'src/content/detail.ts', '试点路线讨论')) {
+    if (-not $design.Contains($term)) { throw "设计文档缺少更新记录：$term" }
+}
+Write-Output '详细文案接入记录检查通过'
