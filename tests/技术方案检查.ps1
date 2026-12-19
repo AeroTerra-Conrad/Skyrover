@@ -28,10 +28,10 @@ foreach ($section in @('产品外观 3D 渲染展示计划', '视觉制作', '�
 Write-Output '3D 展示计划检查通过'
 
 $design = Get-Content -Raw -Encoding UTF8 (Join-Path $PSScriptRoot '../产品设计文档.md')
-foreach ($section in @('品牌与内容规划', '命名与定位', '页面内容建议', '内容边界', '首页 3D 视觉建议')) {
-    if (-not $design.Contains($section)) { throw "内容规划缺少章节：$section" }
+foreach ($section in @('产品定位', '设计方向', '网站结构', '首页布局', '素材规划', '内容边界', '当前完成度与缺口', '下一步计划', '阶段验收')) {
+    if (-not $design.Contains($section)) { throw "产品设计缺少章节：$section" }
 }
-foreach ($term in @('AeroTerra', 'Skyrover', 'WebP', '2400 × 1350', '1600 × 900')) {
-    if (-not $design.Contains($term)) { throw "内容规划缺少关键内容：$term" }
+foreach ($term in @('V1.3', 'AeroTerra', 'Skyrover', 'CAD 设计预览', 'WebP', '应用场景', '浅灰白')) {
+    if (-not $design.Contains($term)) { throw "产品设计缺少关键内容：$term" }
 }
-Write-Output '品牌与视觉规划检查通过'
+Write-Output '当前产品设计检查通过'
