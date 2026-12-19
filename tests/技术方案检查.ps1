@@ -41,3 +41,8 @@ foreach ($term in @('内部审阅', '品牌规范建议', '视觉规范', 'AeroT
     if (-not $copyDraft.Contains($term)) { throw "品牌文案草案缺少内容：$term" }
 }
 Write-Output '品牌规范与双语文案草案检查通过'
+
+foreach ($term in @('详细版网站文案', '首页主视觉与品牌叙事', '产品页详细介绍', '行业场景卡片与详情', '合作与试点页面', '素材依据与编辑备注', '内部参考，暂不用于宣传承诺')) {
+    if (-not $copyDraft.Contains($term)) { throw "详细文案缺少内容：$term" }
+}
+Write-Output '详细文案与素材依据检查通过'
