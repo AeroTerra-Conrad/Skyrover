@@ -119,3 +119,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 1rem; }
 .validation-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .75rem; padding: 0; list-style: none; max-width: 850px; margin-top: 1.5rem; }
 .validation-list li { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: .8rem 1rem; }
 @media (max-width: 580px) { .validation-list { grid-template-columns: 1fr; } }
+
+.application-scene { margin: 1.8rem 0; overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: var(--bg); }
+.application-scene img { width: 100%; height: auto; }
+.application-scene figcaption { padding: .6rem 1rem; font-size: .85rem; color: var(--muted); }

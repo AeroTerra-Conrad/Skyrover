@@ -1,0 +1,18 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import type { Lang } from '../content/site';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const scenes = import.meta.glob<ImageMetadata>('../assets/applications-scene.webp', { eager: true, import: 'default' });
+const scene = Object.values(scenes)[0];
+const captions = {
+ 'zh-cn': '电子制造园区送样场景示意',
+ en: 'Illustrative sample delivery scene on an electronics manufacturing campus'
+};
+---
+{scene && <figure class="application-scene">
+ <Image src={scene} alt={captions[lang]} widths={[640, 1024, 1600]} sizes="(max-width: 700px) 100vw, 1200px" />
+ <figcaption>{captions[lang]}</figcaption>
+</figure>}

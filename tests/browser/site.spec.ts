@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import { test, expect } from '@playwright/test';
 const pages = ['', 'product/', 'highlights/', 'applications/', 'specifications/', 'about/', 'contact/'];
 test('default language, navigation and matching language paths', async ({ page }) => {
@@ -109,4 +110,18 @@ test('curated media, design highlights and pilot evaluation are available', asyn
  const video = await request.get('/videos/skyrover-exploded.mp4');
  expect(video.ok()).toBe(true);
  expect(video.headers()['content-type']).toContain('video/mp4');
+});
+
+test('application scene slot has localized accessible content when available', async ({ page }) => {
+ for (const lang of ['zh-cn', 'en']) {
+  await page.goto('/' + lang + '/');
+  await expect(page.locator('main a[href="/' + lang + '/applications/"]').first()).toBeAttached();
+  const scene = page.locator('.application-scene');
+  const available = existsSync('src/assets/applications-scene.webp');
+  await expect(scene).toHaveCount(available ? 1 : 0);
+  if (available) {
+   await expect(scene.locator('img')).toHaveAttribute('alt', /.+/);
+   await expect(scene.locator('figcaption')).toBeVisible();
+  }
+ }
 });

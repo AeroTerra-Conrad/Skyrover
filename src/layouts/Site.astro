@@ -4,6 +4,7 @@ import { copy, pages, path, type Lang, type Page } from '../content/site';
 import { detailCopy } from '../content/detail';
 import { additions, validationItems, validationTitle, validationNote } from '../content/additions';
 import MediaCollection from '../components/MediaCollection.astro';
+import ApplicationScene from '../components/ApplicationScene.astro';
 import flight from '../assets/skyrover-flight-preview.png';
 import ground from '../assets/skyrover-ground-preview.png';
 import '../styles/site.css';
@@ -78,6 +79,7 @@ const title = page === 'home' ? t.title : page === 'product' ? t.productName : t
   </section>
   <section class="section band reveal"><div class="wrap">
    <p class="eyebrow">04 / APPLICATIONS</p><h2>{d.problemTitle}</h2>
+   <ApplicationScene lang={lang} />
    <div class="prose">{d.problem.map(paragraph => <p>{paragraph}</p>)}</div>
    <div class="cards">{t.scenarios.map((c,i) => <a class="card" href={path(lang,'applications')}><span class="number">0{i+1}</span><h3>{c}</h3><p>{t.scenarioText[i]}</p></a>)}</div>
   </div></section>

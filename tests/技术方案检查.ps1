@@ -56,3 +56,8 @@ foreach ($term in @('V1.5', '新素材与展示内容规划', '前轮转向', '�
     if (-not $design.Contains($term)) { throw "新素材规划缺少内容：$term" }
 }
 Write-Output '新素材规划检查通过'
+
+foreach ($term in @('场景图接入准备', 'src/assets/applications-scene.webp', '建议生成提示词')) {
+    if (-not $design.Contains($term)) { throw "场景图接入说明缺少内容：$term" }
+}
+Write-Output '场景图接入准备检查通过'
