@@ -85,3 +85,28 @@ test('detailed narratives are present in both languages', async ({ page }) => {
   await expect(page.getByRole('heading', { name: check.pilot })).toBeVisible();
  }
 });
+
+test('curated media, design highlights and pilot evaluation are available', async ({ page, request }) => {
+ for (const lang of ['zh-cn', 'en']) {
+  await page.goto('/' + lang + '/highlights/');
+  await expect(page.locator('article.card')).toHaveCount(7);
+  await page.goto('/' + lang + '/product/');
+  const collection = page.locator('.media-collection img');
+  await expect(collection).toHaveCount(4);
+  for (const image of await collection.all()) {
+   await image.scrollIntoViewIfNeeded();
+   await expect.poll(() => image.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
+   await expect(image).toHaveAttribute('alt', /.+/);
+  }
+  const player = page.locator('video[controls]');
+  await expect(player).toBeAttached();
+  await expect.poll(() => player.evaluate((video: HTMLVideoElement) => video.readyState >= 1)).toBe(true);
+  await page.goto('/' + lang + '/about/');
+  await expect(page.locator('.media-collection img')).toHaveCount(2);
+  await page.goto('/' + lang + '/specifications/');
+  await expect(page.locator('.validation-list li')).toHaveCount(8);
+ }
+ const video = await request.get('/videos/skyrover-exploded.mp4');
+ expect(video.ok()).toBe(true);
+ expect(video.headers()['content-type']).toContain('video/mp4');
+});

@@ -1,0 +1,26 @@
+---
+import { Image } from 'astro:assets';
+import type { Lang } from '../content/site';
+import { additions } from '../content/additions';
+import flight from '../assets/skyrover-prototype-flight.webp';
+import ground from '../assets/skyrover-prototype-ground.webp';
+import exploded from '../assets/skyrover-cad-exploded.webp';
+import pod from '../assets/skyrover-cad-pod.webp';
+import team from '../assets/aeroterra-build-team.webp';
+import layout from '../assets/skyrover-build-layout.webp';
+interface Props { lang: Lang; kind: 'product' | 'build' }
+const { lang, kind } = Astro.props;
+const a = additions[lang];
+const images = kind === 'product' ? [flight, ground, exploded, pod] : [team, layout];
+const labels = kind === 'product' ? a.images : a.buildImages;
+---
+<section class="section">
+ <h2>{kind === 'product' ? a.galleryTitle : a.buildTitle}</h2>
+ <p class="muted">{kind === 'product' ? a.galleryNote : a.buildNote}</p>
+ <div class="forms media-collection">
+  {images.map((img,i) => <figure class="form-card">
+   <Image src={img} alt={labels[i]} widths={[480, 900]} sizes="(max-width: 580px) 100vw, 50vw" />
+   <figcaption><p>{labels[i]}</p></figcaption>
+  </figure>)}
+ </div>
+</section>

@@ -51,3 +51,8 @@ foreach ($term in @('V1.4', '详细文案接入记录', 'src/content/detail.ts',
     if (-not $design.Contains($term)) { throw "设计文档缺少更新记录：$term" }
 }
 Write-Output '详细文案接入记录检查通过'
+
+foreach ($term in @('V1.5', '新素材与展示内容规划', '前轮转向', '三折图信息', '首页应用场景图', '当前尚未生成场景图')) {
+    if (-not $design.Contains($term)) { throw "新素材规划缺少内容：$term" }
+}
+Write-Output '新素材规划检查通过'

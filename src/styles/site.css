@@ -113,3 +113,9 @@ footer .wrap { display: flex; justify-content: space-between; gap: 1rem; }
 .detail-list .card p { max-width: 720px; line-height: 1.8; }
 .inner > .prose { margin-bottom: 1.5rem; }
 .inner > .pending, .inner > .button { margin: 1rem 0; }
+
+.media-collection img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: var(--panel); }
+.media-collection figcaption { padding: 1rem 1.3rem; }
+.validation-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .75rem; padding: 0; list-style: none; max-width: 850px; margin-top: 1.5rem; }
+.validation-list li { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: .8rem 1rem; }
+@media (max-width: 580px) { .validation-list { grid-template-columns: 1fr; } }
