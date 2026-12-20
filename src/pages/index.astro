@@ -1,17 +1,16 @@
 ---
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 <!doctype html>
 <html lang="zh-cn">
 <head>
  <meta charset="utf-8" />
- <title>陆空</title>
- <script is:inline define:vars={{ base }}>
+ <title>AeroTerra</title>
+ <script is:inline>
   let language = 'zh-cn';
   try { if (localStorage.getItem('site-language') === 'en') language = 'en'; } catch {}
-  location.replace(base + '/' + language + '/');
+  location.replace('/' + language + '/');
  </script>
- <noscript><meta http-equiv="refresh" content={`0;url=${base}/zh-cn/`} /></noscript>
+ <noscript><meta http-equiv="refresh" content="0;url=/zh-cn/" /></noscript>
 </head>
-<body><a href={base + '/zh-cn/'}>进入中文官网</a> · <a href={base + '/en/'}>English</a></body>
+<body><a href="/zh-cn/">进入中文官网</a> · <a href="/en/">English</a></body>
 </html>
