@@ -62,3 +62,8 @@ foreach ($term in @('场景图接入记录', 'src/assets/applications-scene.webp
 }
 if (-not (Test-Path (Join-Path $PSScriptRoot '../src/assets/applications-scene.webp'))) { throw '缺少场景图' }
 Write-Output '场景图接入检查通过'
+
+foreach ($term in @('V1.6', '当前进展与下一阶段', '13.1 已完成', '13.2 下一步')) {
+    if (-not $design.Contains($term)) { throw "设计进度缺少内容：$term" }
+}
+Write-Output '设计进度检查通过'
