@@ -23,8 +23,6 @@ jobs:
       - run: npm ci
       - run: npm run check
       - run: npm run build
-        env:
-          PAGES_BASE: /Skyrover
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
@@ -38,3 +36,4 @@ jobs:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
+
