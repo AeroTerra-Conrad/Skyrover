@@ -52,12 +52,13 @@ foreach ($term in @('V1.4', '详细文案接入记录', 'src/content/detail.ts',
 }
 Write-Output '详细文案接入记录检查通过'
 
-foreach ($term in @('V1.5', '新素材与展示内容规划', '前轮转向', '三折图信息', '首页应用场景图', '当前尚未生成场景图')) {
+foreach ($term in @('V1.5', '新素材与展示内容规划', '前轮转向', '三折图信息', '首页应用场景图', '已接入用户提供的电子制造园区场景示意图')) {
     if (-not $design.Contains($term)) { throw "新素材规划缺少内容：$term" }
 }
 Write-Output '新素材规划检查通过'
 
-foreach ($term in @('场景图接入准备', 'src/assets/applications-scene.webp', '建议生成提示词')) {
+foreach ($term in @('场景图接入记录', 'src/assets/applications-scene.webp', '建议生成提示词')) {
     if (-not $design.Contains($term)) { throw "场景图接入说明缺少内容：$term" }
 }
-Write-Output '场景图接入准备检查通过'
+if (-not (Test-Path (Join-Path $PSScriptRoot '../src/assets/applications-scene.webp'))) { throw '缺少场景图' }
+Write-Output '场景图接入检查通过'

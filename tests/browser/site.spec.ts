@@ -1,4 +1,3 @@
-import { existsSync } from 'node:fs';
 import { test, expect } from '@playwright/test';
 const pages = ['', 'product/', 'highlights/', 'applications/', 'specifications/', 'about/', 'contact/'];
 test('default language, navigation and matching language paths', async ({ page }) => {
@@ -112,15 +111,17 @@ test('curated media, design highlights and pilot evaluation are available', asyn
  expect(video.headers()['content-type']).toContain('video/mp4');
 });
 
-test('application scene slot has localized accessible content when available', async ({ page }) => {
+test('application scene loads with localized accessible content', async ({ page }) => {
  for (const lang of ['zh-cn', 'en']) {
-  await page.goto('/' + lang + '/');
-  await expect(page.locator('main a[href="/' + lang + '/applications/"]').first()).toBeAttached();
-  const scene = page.locator('.application-scene');
-  const available = existsSync('src/assets/applications-scene.webp');
-  await expect(scene).toHaveCount(available ? 1 : 0);
-  if (available) {
-   await expect(scene.locator('img')).toHaveAttribute('alt', /.+/);
+  for (const width of [390, 1440]) {
+   await page.setViewportSize({ width, height: 900 });
+   await page.goto('/' + lang + '/');
+   const scene = page.locator('.application-scene');
+   const image = scene.locator('img');
+   await expect(scene).toHaveCount(1);
+   await scene.scrollIntoViewIfNeeded();
+   await expect(image).toHaveAttribute('alt', lang === 'zh-cn' ? '电子制造园区送样场景示意' : 'Illustrative sample delivery scene on an electronics manufacturing campus');
+   await expect.poll(() => image.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
    await expect(scene.locator('figcaption')).toBeVisible();
   }
  }
