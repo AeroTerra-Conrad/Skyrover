@@ -22,7 +22,7 @@ const title = page === 'home' ? t.title : t.nav[pages.indexOf(page)];
  <title>{title} | {t.brand}</title>
  <script is:inline>
   document.documentElement.classList.add('js');
-  try { localStorage.setItem('site-language', location.pathname.startsWith('/en') ? 'en' : 'zh-cn'); } catch {}
+  try { localStorage.setItem('site-language', location.pathname.split('/').includes('en') ? 'en' : 'zh-cn'); } catch {}
  </script>
 </head>
 <body>

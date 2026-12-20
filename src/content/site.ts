@@ -27,4 +27,5 @@ export const copy = {
   explore:'Explore product', back:'Back to home', menu:'Navigation', language:'Switch language', footer:'Lukong · Product showcase', close:'Close', prev:'Previous image', next:'Next image'
  }
 } as const;
-export function path(lang: Lang, page: Page) { return '/' + lang + '/' + (page === 'home' ? '' : page + '/'); }
+export function path(lang: Lang, page: Page) { return import.meta.env.BASE_URL.replace(/\/$/, '') + '/' + lang + '/' + (page === 'home' ? '' : page + '/'); }
+
