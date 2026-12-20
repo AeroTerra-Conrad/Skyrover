@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import sharp from 'sharp';
 const pages = ['', 'product/', 'highlights/', 'applications/', 'specifications/', 'about/', 'contact/'];
 test('default language, navigation and matching language paths', async ({ page }) => {
  await page.goto('/');
@@ -112,6 +113,8 @@ test('curated media, design highlights and pilot evaluation are available', asyn
 });
 
 test('application scene loads with localized accessible content', async ({ page }) => {
+ const metadata = await sharp('src/assets/applications-scene.webp').metadata();
+ expect([metadata.width, metadata.height]).toEqual([1920, 1080]);
  for (const lang of ['zh-cn', 'en']) {
   for (const width of [390, 1440]) {
    await page.setViewportSize({ width, height: 900 });
