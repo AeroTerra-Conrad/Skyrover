@@ -177,3 +177,14 @@ section, article { scroll-margin-top: 90px; }
  .feature-content, .detail-list .card:nth-child(even) .feature-content { grid-template-columns: 1fr; }
  .detail-list .card:nth-child(even) .feature-content figure { grid-column: auto; grid-row: auto; }
 }
+
+.brand-symbol { width: 42px; height: 42px; object-fit: contain; }
+.site-icon { display: block; width: 36px; height: 36px; }
+.steps li { display: flex; flex-direction: column; gap: .75rem; color: var(--text); }
+.steps li::before { margin: 0; }
+.steps .site-icon, .feature-icon { color: var(--accent); }
+.feature-icon { display: grid; place-items: center; width: 42px; height: 42px; }
+.highlight-row { grid-template-columns: 3rem 1fr auto; }
+@media (prefers-reduced-motion: reduce) {
+ .observe { opacity: 1; transform: none; }
+}

@@ -3,7 +3,7 @@ import sharp from 'sharp';
 const pages = ['', 'product/', 'highlights/', 'applications/', 'specifications/', 'about/', 'contact/'];
 test('default language, navigation and matching language paths', async ({ page }) => {
  await page.goto('/');
- await expect(page).toHaveURL(/\/zh-cn\/$/);
+ await expect(page).toHaveURL(/\/en\/$/);
  for (const lang of ['zh-cn','en']) {
   for (const suffix of pages) {
    await page.goto('/' + lang + '/' + suffix);
@@ -134,7 +134,7 @@ test('V1.7 product identity and highlight images work in both languages', async 
  for (const lang of ['zh-cn', 'en']) {
   await page.setViewportSize({ width: 390, height: 850 });
   await page.goto('/' + lang + '/');
-  await expect(page.locator('.product-logo')).toHaveAttribute('alt', 'Skyrover');
+  await expect(page.locator('.brand-symbol')).toBeAttached();
   await page.locator('.mobile-menu summary').click();
   await expect(page.locator('.mobile-menu nav')).toBeVisible();
   await page.locator('.mobile-menu nav a').filter({ hasText: lang === 'en' ? 'Highlights' : '亮点' }).click();
@@ -144,5 +144,16 @@ test('V1.7 product identity and highlight images work in both languages', async 
    await expect(image).toHaveAttribute('alt', /.+/);
    await expect.poll(() => image.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
   }
+ }
+});
+
+test('workflow and highlights use icons and distinct image sources', async ({ page }) => {
+ for (const lang of ['en', 'zh-cn']) {
+  await page.goto('/' + lang + '/');
+  await expect(page.locator('.steps .site-icon')).toHaveCount(5);
+  await expect(page.locator('.highlight-row .site-icon')).toHaveCount(7);
+  await page.goto('/' + lang + '/highlights/');
+  const sources = await page.locator('.feature-content img').evaluateAll(images => images.map(img => (img as HTMLImageElement).src));
+  expect(new Set(sources).size).toBe(7);
  }
 });

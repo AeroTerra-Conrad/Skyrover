@@ -24,5 +24,5 @@ if ('IntersectionObserver' in window && !reduced.matches) {
  const observer = new IntersectionObserver(entries => {
   entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); } });
  }, { threshold: 0.08 });
- document.querySelectorAll('.reveal').forEach(el => { el.classList.add('observe'); observer.observe(el); });
+ document.querySelectorAll('.reveal, .inner > section, .inner > .detail-list > article, .inner > .specs, .inner > .prose, .inner > .lead').forEach(el => { el.classList.add('observe'); observer.observe(el); });
 }
