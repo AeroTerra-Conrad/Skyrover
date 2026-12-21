@@ -7,6 +7,11 @@ import MediaCollection from '../components/MediaCollection.astro';
 import ApplicationScene from '../components/ApplicationScene.astro';
 import flight from '../assets/skyrover-flight-preview.png';
 import ground from '../assets/skyrover-ground-preview.png';
+import logo from '../assets/skyrover-logo.png';
+import flightPhoto from '../assets/skyrover-prototype-flight.webp';
+import groundPhoto from '../assets/skyrover-prototype-ground.webp';
+import exploded from '../assets/skyrover-cad-exploded.webp';
+import pod from '../assets/skyrover-cad-pod.webp';
 import '../styles/site.css';
 import Video from '../components/Video.astro';
 import { publicMedia } from '../content/media';
@@ -18,6 +23,10 @@ const a = additions[lang];
 const features = [...t.cards.map((title,i) => ({ title, text: d.highlightText[i] })), ...a.features];
 const other = lang === 'en' ? 'zh-cn' : 'en';
 const images = [flight, ground];
+const featureImages = [flight, pod, groundPhoto, ground, pod, exploded, flightPhoto];
+const featureImageNotes = lang === 'en'
+ ? ['CAD design preview', 'CAD cargo box design', 'Prototype photograph', 'CAD design preview', 'CAD cargo box design', 'Exploded CAD view', 'Prototype photograph']
+ : ['CAD 设计预览', '货运箱 CAD 设计图', '原型照片', 'CAD 设计预览', '货运箱 CAD 设计图', 'CAD 爆炸视图', '原型照片'];
 const title = page === 'home' ? t.title : page === 'product' ? t.productName : t.nav[page];
 ---
 <!doctype html>
@@ -35,7 +44,8 @@ const title = page === 'home' ? t.title : page === 'product' ? t.productName : t
  <header class="header">
   <div class="header-inner">
    <a class="brand" href={path(lang,'home')}><span class="mark" aria-hidden="true">{t.mark}</span><span>{t.brand}</span></a>
-   <nav aria-label={t.menu}>
+   <details class="mobile-menu"><summary>{t.menu}</summary><nav aria-label={t.menu}>{pages.map(p => <a href={path(lang,p)} aria-current={p === page ? 'page' : undefined}>{t.nav[p]}</a>)}</nav></details>
+   <nav class="desktop-nav" aria-label={t.menu}>
     {pages.map(p => <a href={path(lang,p)} aria-current={p === page ? 'page' : undefined}>{t.nav[p]}</a>)}
    </nav>
    <a class="language" aria-label={t.language} href={path(other,page)} lang={other}>{lang === 'en' ? '中文' : 'EN'}</a>
@@ -46,6 +56,7 @@ const title = page === 'home' ? t.title : page === 'product' ? t.productName : t
   <section class="hero">
    <div class="hero-copy">
     <p class="eyebrow"><span></span>{t.eyebrow}</p>
+    <Image class="product-logo" src={logo} alt="Skyrover" width={250} />
     <h1>{t.productName}</h1>
     <p class="hero-tagline">{d.tagline}</p>
     <p class="lead">{t.intro}</p>
@@ -65,7 +76,7 @@ const title = page === 'home' ? t.title : page === 'product' ? t.productName : t
   </section>
   <section class="section band reveal"><div class="wrap">
    <p class="eyebrow">02 / SKYROVER</p><h2>{t.forms}</h2>
-   <div class="forms">
+   <div class="forms mode-forms">
     {images.map((img,i) => <figure class="form-card">
      <Image src={img} alt={t.views[i]} widths={[480,845]} sizes="(max-width: 700px) 100vw, 50vw" />
      <figcaption><span class="number">0{i+1} / {t.preview}</span><h3>{t.formTitles[i]}</h3><p>{d.product[i+1]}</p></figcaption>
@@ -73,9 +84,10 @@ const title = page === 'home' ? t.title : page === 'product' ? t.productName : t
    </div>
    <a class="text-link" href={path(lang,'product')}>{t.explore} ↗</a>
   </div></section>
+  <section class="section band reveal"><div class="wrap"><p class="eyebrow">SKYROVER / WORKFLOW</p><h2>{t.workflow}</h2><ol class="steps">{t.steps.map(step => <li>{step}</li>)}</ol></div></section>
   <section class="section wrap reveal">
    <p class="eyebrow">03 / HIGHLIGHTS</p><h2>{t.nav.highlights}</h2>
-   <div class="cards">{features.map((feature,i) => <a class="card" href={path(lang,'highlights')}><span class="number">{String(i+1).padStart(2,'0')}</span><h3>{feature.title}</h3><p>{feature.text}</p></a>)}</div>
+   <div class="highlight-list">{features.map((feature,i) => <a class="highlight-row" href={path(lang,'highlights') + '#highlight-' + (i+1)}><span class="number">{String(i+1).padStart(2,'0')}</span><div><h3>{feature.title}</h3><p>{feature.text}</p></div><span aria-hidden="true">↗</span></a>)}</div>
   </section>
   <section class="section band reveal"><div class="wrap">
    <p class="eyebrow">04 / APPLICATIONS</p><h2>{d.problemTitle}</h2>
@@ -118,7 +130,7 @@ const title = page === 'home' ? t.title : page === 'product' ? t.productName : t
   </>}
   {page === 'highlights' && <>
    <p class="lead">{t.highlightsText}</p>
-   <div class="detail-list">{features.map((feature,i) => <article class="card"><span class="number">{String(i+1).padStart(2,'0')}</span><h2>{feature.title}</h2><p>{feature.text}</p></article>)}</div>
+   <div class="detail-list">{features.map((feature,i) => <article class="card" id={'highlight-' + (i+1)}><span class="number">{String(i+1).padStart(2,'0')}</span><div class="feature-content"><div><h2>{feature.title}</h2><p>{feature.text}</p></div><figure><Image src={featureImages[i]} alt={feature.title + ' · ' + featureImageNotes[i]} widths={[480,900]} sizes="(max-width: 800px) 100vw, 50vw" /><figcaption>{featureImageNotes[i]}</figcaption></figure></div></article>)}</div>
   </>}
   {page === 'applications' && <>
    <p class="lead">{t.applicationsText}</p>

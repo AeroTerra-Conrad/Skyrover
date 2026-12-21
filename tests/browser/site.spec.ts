@@ -8,8 +8,8 @@ test('default language, navigation and matching language paths', async ({ page }
   for (const suffix of pages) {
    await page.goto('/' + lang + '/' + suffix);
    await expect(page.locator('h1')).toBeVisible();
-   await expect(page.locator('nav a')).toHaveCount(7);
-   await expect(page.locator('nav a[aria-current="page"]')).toHaveCount(1);
+   await expect(page.locator('.desktop-nav a')).toHaveCount(7);
+   await expect(page.locator('.desktop-nav a[aria-current="page"]')).toHaveCount(1);
    await page.locator('.language').click();
    await expect(page).toHaveURL(new RegExp('/' + (lang === 'en' ? 'zh-cn' : 'en') + '/' + suffix + '$'));
    expect(await page.evaluate(() => localStorage.getItem('site-language'))).toBe(lang === 'en' ? 'zh-cn' : 'en');
@@ -126,6 +126,23 @@ test('application scene loads with localized accessible content', async ({ page 
    await expect(image).toHaveAttribute('alt', lang === 'zh-cn' ? '电子制造园区送样场景示意' : 'Illustrative sample delivery scene on an electronics manufacturing campus');
    await expect.poll(() => image.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
    await expect(scene.locator('figcaption')).toBeVisible();
+  }
+ }
+});
+
+test('V1.7 product identity and highlight images work in both languages', async ({ page }) => {
+ for (const lang of ['zh-cn', 'en']) {
+  await page.setViewportSize({ width: 390, height: 850 });
+  await page.goto('/' + lang + '/');
+  await expect(page.locator('.product-logo')).toHaveAttribute('alt', 'Skyrover');
+  await page.locator('.mobile-menu summary').click();
+  await expect(page.locator('.mobile-menu nav')).toBeVisible();
+  await page.locator('.mobile-menu nav a').filter({ hasText: lang === 'en' ? 'Highlights' : '亮点' }).click();
+  await expect(page.locator('.feature-content img')).toHaveCount(7);
+  for (const image of await page.locator('.feature-content img').all()) {
+   await image.scrollIntoViewIfNeeded();
+   await expect(image).toHaveAttribute('alt', /.+/);
+   await expect.poll(() => image.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
   }
  }
 });
