@@ -1,11 +1,29 @@
 import { test, expect } from '@playwright/test';
 
-test('root always defaults to English', async ({ page }) => {
- await page.goto('/');
- await expect(page).toHaveURL(/\/en\/$/);
- await expect(page.locator('.desktop-nav a').first()).toHaveAttribute('href', '/en/');
- await expect(page.locator('.language')).toHaveAttribute('href', '/zh-cn/');
- await page.locator('.language').click();
- await page.goto('/');
- await expect(page).toHaveURL(/\/en\/$/);
+const routes = ['', 'about/', 'product/', 'business/'];
+test('four primary destinations retain their paths when switching languages', async ({ page }) => {
+  for (const suffix of routes) {
+    await page.goto('/en/' + suffix);
+    const nav = page.locator('header nav');
+    await expect(nav.locator('a')).toHaveCount(4);
+    await expect(nav.locator('[aria-current="page"]')).toHaveAttribute('href', '/en/' + suffix);
+    for (const lang of ['zh-cn', 'en']) {
+      await page.locator('.language > button').click();
+      await page.locator(lang === 'en' ? '[data-lang="en"]' : '[data-lang="zh"]').click();
+      const path = '/' + lang + '/' + suffix;
+      await expect(page).toHaveURL(path);
+      await expect(nav.locator('[aria-current="page"]')).toHaveAttribute('href', path);
+      await expect(page.locator('h1')).toBeVisible();
+    }
+  }
+});
+
+test('previously shared URLs still lead to the matching section', async ({ page }) => {
+  const legacy = {highlights: 'product/', specifications: 'product/', applications: '', contact: 'business/'};
+  for (const lang of ['en', 'zh-cn']) {
+    for (const [old, destination] of Object.entries(legacy)) {
+      await page.goto('/' + lang + '/' + old + '/');
+      await expect(page.locator('header nav [aria-current="page"]')).toHaveAttribute('href', '/' + lang + '/' + destination);
+    }
+  }
 });

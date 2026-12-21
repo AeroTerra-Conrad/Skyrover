@@ -1,1 +1,17 @@
-{"extends":"astro/tsconfigs/strict","include":[".astro/types.d.ts","**/*"],"exclude":["dist","node_modules"]}
+{
+  "extends": "astro/tsconfigs/strict",
+  "include": [
+    ".astro/types.d.ts",
+    "**/*"
+  ],
+  "exclude": [
+    "dist",
+    "node_modules",
+    "public/showcase/lib"
+  ],
+  "compilerOptions": {
+    "types": [
+      "node"
+    ]
+  }
+}

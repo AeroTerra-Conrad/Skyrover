@@ -1,10 +1,42 @@
 ---
-import Site from '../../layouts/Site.astro';
-import { pages, type Lang, type Page } from '../../content/site';
+import { markup, pageTitle, linkFor } from '../../showcase/view.js'
+import { nav } from '../../showcase/pages.js'
+import '../../styles/site.css'
+
 export function getStaticPaths() {
- return (['zh-cn','en'] as const).flatMap(lang => pages.map(page => ({params:{lang,page:page === 'home' ? undefined : page}})));
+ const aliases:Record<string,string>={contact:'business',highlights:'product',specifications:'product',applications:'home'}
+ return ['zh-cn','en'].flatMap(lang=>[...nav,...Object.keys(aliases)].map(slug=>({
+   params:{lang,page:slug==='home'?undefined:slug},
+   props:{page:aliases[slug]||slug,legacy:!!aliases[slug]}
+ })))
 }
-const lang = Astro.params.lang as Lang;
-const page = (Astro.params.page || 'home') as Page;
+const {lang}=Astro.params
+const {page,legacy}=Astro.props
+const zh=lang==='zh-cn'
+const t=(en:string,cn:string)=>zh?cn:en
+const title=pageTitle(t,page)
+const description=t('Explore Skyrover, the AeroTerra robot that flies between factory buildings and delivers samples to the lab door on wheels.','探索 AeroTerra 的 Skyrover 空地一体配送机器人，跨楼飞行，再通过轮式行驶将样件送到检测室门口。')
+const canonical=linkFor(zh,page)
 ---
-<Site lang={lang} page={page} />
+<!DOCTYPE html>
+<html lang={zh?'zh-CN':'en'}>
+<head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+ <meta name="theme-color" content="#09111e" />
+ <title>{title}</title>
+ <meta name="description" content={description} />
+ <link rel="canonical" href={'https://aeroterra.cn'+canonical} />
+ <link rel="alternate" hreflang={zh?'en':'zh-CN'} href={'https://aeroterra.cn'+linkFor(!zh,page)} />
+ {legacy && <meta http-equiv="refresh" content={'0;url='+canonical} />}
+ <link rel="icon" href="/showcase/mark.svg" />
+ <link rel="preload" href="/showcase/assets/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+ <link rel="preload" href="/showcase/assets/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+ {page==='home' && <link rel="preload" href="/showcase/assets/horizon.webp" as="image" />}
+ {(page==='home'||page==='product') && <link rel="modulepreload" href="/showcase/aircraft.js" />}
+</head>
+<body>
+ <div id="app" data-prerendered set:html={markup(zh,page)} />
+ <script>import '../../showcase/site.js'</script>
+</body>
+</html>
