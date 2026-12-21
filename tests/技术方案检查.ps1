@@ -67,3 +67,8 @@ foreach ($term in @('V1.6', '当前进展与下一阶段', '13.1 已完成', '13
     if (-not $design.Contains($term)) { throw "设计进度缺少内容：$term" }
 }
 Write-Output '设计进度检查通过'
+
+foreach ($term in @('V1.7', '网站视觉优化与素材计划', '首页优化计划', '亮点配图', 'Logo 使用计划', 'bbb.png', '减少动态效果', '实施与验收')) {
+    if (-not $design.Contains($term)) { throw "视觉优化计划缺少内容：$term" }
+}
+Write-Output '视觉优化计划检查通过'
